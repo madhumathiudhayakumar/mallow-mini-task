@@ -1,0 +1,37 @@
+.userTable {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.action {
+  display: flex;
+  gap: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .userTable {
+    font-size: 14px;
+  }
+
+  .action {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .action button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .userTable {
+    font-size: 12px;
+  }
+
+  .ant-table {
+    overflow-x: scroll;
+  }
+}

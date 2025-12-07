@@ -1,0 +1,91 @@
+.gridContainer {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  padding: 10px;
+  background-color: #f4f7fc;
+}
+
+.userCard {
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  /* padding: 20px; */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.userCard:hover {
+  transform: translateY(-4px);
+  background-color: #c2c1c1;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  position: relative;
+  /* transition: all 0.3s ease; */
+}
+
+.userName {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.email {
+  color: #666;
+  font-size: 18px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.actionButtons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  display: flex;
+  gap: 18px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+.userCard:hover .actionButtons {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+  pointer-events: auto;
+}
+.actionButtons button:hover {
+  transform: scale(1.25);
+  transition: 0.2s;
+}
+.userCard:hover .cardContent {
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 200px;
+}
+
+.paginationWrapper {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+}

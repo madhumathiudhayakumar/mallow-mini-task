@@ -1,0 +1,50 @@
+.userModal .modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modalHeader {
+  margin-bottom: 6px;
+}
+
+.userModal .ant-divider {
+  margin: 10px 0;
+}
+
+.userModal .closeButton {
+  font-size: 16px;
+}
+
+.userForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formGroup label {
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.required {
+  color: red;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 30px;
+}
