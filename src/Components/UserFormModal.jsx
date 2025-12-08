@@ -65,11 +65,6 @@ const UserFormModal = ({
         onSubmit={(values, { resetForm }) => {
           onModalSubmit(values, resetForm);
         }}
-        // onSubmit={(values, { resetForm }) => {
-        //   onModalSubmit(values);
-        //   resetForm();
-        // //   onCancel();
-        // }}
       >
         {({ values, errors, touched, handleChange, handleBlur, resetForm }) => (
           <Form className="userForm">
