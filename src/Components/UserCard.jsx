@@ -12,6 +12,7 @@ const UserCardView = ({
   setPage,
   isEditClick,
   isDeleteClick,
+  isSearching,
 }) => {
   useEffect(() => {
     setPage(1);
@@ -59,7 +60,7 @@ const UserCardView = ({
                       style={{
                         width: "40px",
                         height: "40px",
-                        backgroundColor: "#1890ff", 
+                        backgroundColor: "#1890ff",
                         borderColor: "#1890ff",
                       }}
                     />
@@ -77,7 +78,7 @@ const UserCardView = ({
                       style={{
                         width: "40px",
                         height: "40px",
-                        backgroundColor: "#ff4d4f", 
+                        backgroundColor: "#ff4d4f",
                         borderColor: "#ff4d4f",
                       }}
                     />
@@ -90,8 +91,8 @@ const UserCardView = ({
             <div className="paginationWrapper">
               <Pagination
                 current={page}
-                total={users.total}
-                pageSize={users?.per_page}
+                total={isSearching ? users?.data?.length : users.total}
+                pageSize={isSearching ? users?.data?.length : users.per_page}
                 onChange={(page) => setPage(page)}
               />
             </div>

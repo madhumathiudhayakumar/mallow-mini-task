@@ -57,11 +57,9 @@ const UsersScreen = () => {
   };
 
   const handleSubmit = async (formData, resetForm) => {
-    console.log(formData, "formmmm");
 
     if (modalMode === "create") {
       const response = await dispatch(createUser(formData));
-      console.log(response, "for create");
       if (response.meta.requestStatus === "fulfilled") {
         resetForm();
         message.success("New User Created Successfully");
@@ -78,15 +76,22 @@ const UsersScreen = () => {
     setModalVisible(false);
   };
 
-  useEffect(() => {
-    dispatch(fetchUser(page));
-  }, [page]);
-
   const filteredUsers = users?.data?.filter((user) =>
     `${user.first_name} ${user.last_name} `
       .toLowerCase()
       .includes(searchText.toLowerCase())
   );
+  const isSearching = searchText.trim().length > 0;
+
+  useEffect(() => {
+    dispatch(fetchUser(page));
+  }, [page]);
+
+  useEffect(() => {
+    if (isSearching) {
+      setPage(1);
+    }
+  }, [searchText]);
 
   return (
     <Layout className="usersLayout">
@@ -101,6 +106,7 @@ const UsersScreen = () => {
                 placeholder="Search users..."
                 onChange={(e) => setSearchText(e.target.value)}
                 style={{ width: 200 }}
+                allowClear
               />
               <Button type="primary" onClick={handleCreateClick}>
                 Create User
@@ -128,6 +134,7 @@ const UsersScreen = () => {
               setPage={setPage}
               isEditClick={handleEditClick}
               isDeleteClick={handleDeleteClick}
+              isSearching={isSearching}
             />
           ) : (
             <UserCardView
@@ -137,6 +144,7 @@ const UsersScreen = () => {
               setPage={setPage}
               isEditClick={handleEditClick}
               isDeleteClick={handleDeleteClick}
+              isSearching={isSearching}
             />
           )}
         </div>

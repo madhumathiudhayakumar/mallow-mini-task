@@ -26,7 +26,6 @@ const Navbar = () => {
   }, [matchedUser]);
 
   const displayName = localStorage.getItem("userName") || userEmail || "Guest";
-  console.log(users, "in navbar");
 
   const handleLogout = () => {
     dispatch(logout());
@@ -41,6 +40,11 @@ const Navbar = () => {
         alignItems: "center",
         padding: "0 20px",
         gap: "15px",
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%", 
+        zIndex: 1000, 
       }}
     >
       <Button type="link" style={{ color: "white" }}>

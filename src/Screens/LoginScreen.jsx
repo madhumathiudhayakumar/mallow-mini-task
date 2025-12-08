@@ -24,17 +24,14 @@ const validationSchema = Yup.object({
 const LoginScreen = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading, error } = useSelector(
-    (state) => state.auth
-  );
+  const { loading, error } = useSelector((state) => state.auth);
 
   const handleSubmit = async (values) => {
-    console.log("Form data", values);
     const response = await dispatch(loginUser(values));
 
     if (response.meta.requestStatus === "fulfilled") {
-      message.success("Login Successful 🎉");
-      setTimeout(() => navigate("/users"), 800);
+      message.success("Login Successfully");
+      setTimeout(() => navigate("/users", { replace: true }), 800);
     }
   };
 

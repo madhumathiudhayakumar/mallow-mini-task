@@ -10,6 +10,7 @@ const UserTable = ({
   setPage,
   isEditClick,
   isDeleteClick,
+  isSearching,
 }) => {
   useEffect(() => {
     setPage(1);
@@ -17,7 +18,7 @@ const UserTable = ({
 
   const columns = [
     {
-      title: "Avatar",
+      title: "",
       dataIndex: "avatar",
       render: (avatar) => <Avatar size={40} src={avatar} />,
     },
@@ -38,7 +39,6 @@ const UserTable = ({
       title: "Actions",
       dataIndex: "",
       render: (userData) => {
-        console.log(userData, "userData");
         return (
           <div className="action">
             <Button type="primary" onClick={() => isEditClick(userData)}>
@@ -72,8 +72,8 @@ const UserTable = ({
         <div className="paginationWrapper">
           <Pagination
             current={page}
-            total={users.total}
-            pageSize={users?.per_page}
+            total={isSearching ? users?.data?.length : users.total}
+            pageSize={isSearching ? users?.data?.length : users.per_page}
             onChange={(page) => setPage(page)}
           />
         </div>

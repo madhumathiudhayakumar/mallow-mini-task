@@ -29,7 +29,8 @@
   align-items: center;
   z-index: 1;
   position: relative;
-  /* transition: all 0.3s ease; */
+ max-width: 300px;
+  width: 100%;
 }
 
 .userName {
@@ -43,10 +44,12 @@
 
 .email {
   color: #666;
-  font-size: 18px;
-  word-wrap: break-word;
+  font-size: 16px; 
+  word-break: break-word; 
   overflow-wrap: break-word;
   white-space: normal;
+  line-height: 1.4;
+  max-width: 100%; 
 }
 
 .actionButtons {

@@ -16,11 +16,10 @@ const UserDeleteModal = ({ visible, onCancel, onConfirm, user, loading }) => {
       <Divider style={{ margin: "12px 0" }} />
 
       <p>
-        Are you sure you want to delete{" "}
+        Are you sure you want to delete this user :{" "}
         <strong>
-          {user?.first_name} {user?.last_name}
+          {user?.first_name} {user?.last_name} ?
         </strong>{" "}
-        user ?
       </p>
     </Modal>
   );

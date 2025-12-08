@@ -44,6 +44,7 @@ const UserFormModal = ({
       centered
       closable={false}
       className="userModal"
+      destroyOnClose
     >
       <div className="modalHeader">
         <h2>{mode === "edit" ? "Edit User" : "Create New User"}</h2>
@@ -70,7 +71,7 @@ const UserFormModal = ({
         // //   onCancel();
         // }}
       >
-        {({ values, errors, touched, handleChange, handleBlur }) => (
+        {({ values, errors, touched, handleChange, handleBlur, resetForm }) => (
           <Form className="userForm">
             <div className="formGroup">
               <label>
@@ -145,7 +146,14 @@ const UserFormModal = ({
             </div>
 
             <div className="formFooter">
-              <Button onClick={onCancel}>Cancel</Button>
+              <Button
+                onClick={() => {
+                  resetForm();
+                  onCancel();
+                }}
+              >
+                Cancel
+              </Button>
               <Button type="primary" htmlType="submit" loading={loading}>
                 {mode === "edit" ? "Update" : "Save"}
               </Button>
